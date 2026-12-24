@@ -107,6 +107,7 @@ standalone 构建下有三处与平台不同的行为，改代码时注意：
 | 系统要求 | Android 5.1+（minSdk 22，targetSdk 34），WebView 需为较新版本 |
 | 屏幕 | 锁定横屏（`sensorLandscape`，左右两个方向随手机旋转自动切换），全屏无标题栏 |
 | 签名 | 自签名（`android/keystore/contrastrike.jks`，不入库） |
+| 已发布安装包 | [`release/contra-strike-v1.0.apk`](release/contra-strike-v1.0.apk)（随仓库一起提供下载） |
 
 重新打包：
 
