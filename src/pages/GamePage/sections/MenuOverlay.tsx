@@ -160,9 +160,16 @@ export default function MenuOverlay({
           {/* 顶栏：品牌 + 关卡数 */}
           <div className="flex items-center justify-between px-4 py-2.5 [@media(max-height:430px)]:py-1.5">
             <div className="flex items-center gap-2">
-              <span
-                className="inline-block h-2 w-2 rotate-45 bg-[var(--arcade-red)]"
-                style={{ boxShadow: '0 0 10px rgba(255,59,48,0.9)' }}
+              <img
+                src="/logo-96.png"
+                alt="CONTRA STRIKE"
+                className="shrink-0 rounded-[3px] ring-1 ring-amber-300/40"
+                style={{
+                  height: 'clamp(18px, 2.9vmin, 26px)',
+                  width: 'clamp(18px, 2.9vmin, 26px)',
+                  boxShadow: '0 0 10px rgba(255,59,48,0.45)',
+                  imageRendering: 'pixelated',
+                }}
               />
               <span className="font-pixel text-[clamp(0.42rem,1.2vmin,0.6rem)] tracking-[0.2em] text-amber-100/70">
                 LUOGENG ARCADE
