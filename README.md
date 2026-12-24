@@ -107,8 +107,7 @@ standalone 构建下有三处与平台不同的行为，改代码时注意：
 | 系统要求 | Android 5.1+（minSdk 22，targetSdk 34），WebView 需为较新版本 |
 | 屏幕 | 锁定横屏（`sensorLandscape`，左右两个方向随手机旋转自动切换），全屏无标题栏 |
 | 签名 | 自签名（`android/keystore/contrastrike.jks`，不入库） |
-| 归档位置 | `apk/contra-strike-v1.0.apk`（随仓库提交，历史版本保留）；同时复制一份到 `dist/apk/` 供线上直下：https://contra-strike.onrender.com/apk/contra-strike-v1.0.apk |
-| 已发布安装包 | [`release/contra-strike-v1.0.apk`](release/contra-strike-v1.0.apk)（随仓库一起提供下载） |
+| 已发布安装包 | [`release/contra-strike-v1.0.apk`](release/contra-strike-v1.0.apk)（随仓库提交；线上直下 https://contra-strike.onrender.com/release/contra-strike-v1.0.apk ） |
 
 重新打包：
 
@@ -120,9 +119,9 @@ npx cap sync android
 # 3) 打包（需要 JDK 17 + Android SDK 34）
 cd android && ./gradlew assembleRelease
 # 产物：android/app/build/outputs/apk/release/app-release.apk
-# 4) 归档：改成带版本号的文件放进 apk/，并同步一份到 dist/apk/，最后提交
-cp android/app/build/outputs/apk/release/app-release.apk apk/contra-strike-v1.0.apk
-cp apk/contra-strike-v1.0.apk dist/apk/
+# 4) 归档：改成带版本号的文件放进 release/，再同步一份到 dist/release/（供线上直下），最后提交
+cp android/app/build/outputs/apk/release/app-release.apk release/contra-strike-v<版本>.apk
+cp release/contra-strike-v<版本>.apk dist/release/
 ```
 
 签名材料不在仓库里，换机器需重新生成（同一密钥才能升级覆盖安装，密钥丢了只能卸载重装）：
