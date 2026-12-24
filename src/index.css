@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+@import "@lark-apaas/client-toolkit-lite/styles.css";
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+/* ---------- 全设备适配基础样式 ---------- */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  overscroll-behavior: none;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 游戏画布不吃浏览器默认手势，避免拖动/双击缩放打断操作 */
+canvas {
+  touch-action: none;
+  -webkit-user-drag: none;
+}
+
+/* ================= 街机 UI 组件层 ================= */
+:root {
+  --panel-top: rgba(18, 25, 39, 0.94);
+  --panel-bottom: rgba(6, 9, 15, 0.96);
+  --hairline: rgba(255, 210, 62, 0.42);
+  --hairline-soft: rgba(255, 210, 62, 0.16);
+  --arcade-red: #ff3b30;
+  --arcade-amber: #ffd23e;
+  --arcade-cyan: #63e6ff;
+}
+
+/* 像素字体：拉丁字母与数字；中文仍走系统字体，避免缺字 */
+.font-pixel {
+  font-family: 'Press Start 2P', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-synthesis: none;
+}
+.font-board {
+  font-family: 'VT323', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+/* 切角：街机铭牌的斜切边，比圆角更有街机味 */
+.chamfer {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+.chamfer-sm {
+  clip-path: polygon(
+    6px 0,
+    100% 0,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    0 100%,
+    0 6px
+  );
+}
+.chamfer-btn {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+/* 主面板：内描边 + 内发光 + 外投影，做出「金属铭牌压在玻璃上」的层次 */
+.panel {
+  position: relative;
+  background: linear-gradient(165deg, var(--panel-top), var(--panel-bottom));
+  box-shadow:
+    inset 0 0 0 1.5px var(--hairline),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.55),
+    inset 0 0 32px rgba(255, 210, 62, 0.05),
+    0 22px 60px rgba(0, 0, 0, 0.75);
+}
+
+/* 细窄的 HUD 铭牌 */
+.plate {
+  background: linear-gradient(180deg, rgba(14, 20, 32, 0.82), rgba(6, 9, 15, 0.86));
+  box-shadow:
+    inset 0 0 0 1px var(--hairline-soft),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.45),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+/* 扫描线 + 暗角，压住整块 UI 的「扁平感」 */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+.vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+/* 街机按钮：斜面高光 + 底部厚边 + 按下位移 */
+.arcade-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(180deg, #ff5b4d 0%, var(--arcade-red) 46%, #c21b12 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.18),
+    0 6px 0 #5d0b06,
+    0 10px 22px rgba(255, 59, 48, 0.28);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+}
+.arcade-btn:hover {
+  filter: brightness(1.08);
+}
+.arcade-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+    0 2px 0 #5d0b06,
+    0 4px 10px rgba(255, 59, 48, 0.22);
+}
+
+/* 次级按钮：琥珀描边的玻璃按键 */
+.arcade-ghost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border: 0;
+  cursor: pointer;
+  color: var(--arcade-amber);
+  background: linear-gradient(180deg, rgba(255, 210, 62, 0.14), rgba(255, 210, 62, 0.05));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 210, 62, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 90ms ease, background 120ms ease;
+}
+.arcade-ghost:active {
+  transform: translateY(3px);
+  background: linear-gradient(180deg, rgba(255, 210, 62, 0.22), rgba(255, 210, 62, 0.08));
+}
+
+/* 标题：多层硬阴影 + 红色辉光，模拟街机 LOGO */
+.title-arcade {
+  color: #fff3d0;
+  text-shadow:
+    0 2px 0 #b3241a,
+    0 5px 0 #7a1207,
+    0 8px 0 rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(255, 59, 48, 0.55);
+}
+
+/* 数字面板发光 */
+.glow-amber {
+  text-shadow: 0 0 8px rgba(255, 210, 62, 0.6), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.glow-red {
+  text-shadow: 0 0 12px rgba(255, 59, 48, 0.65), 0 2px 0 rgba(0, 0, 0, 0.7);
+}
+
+/* 键帽 */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  color: #dbe4f3;
+  background: linear-gradient(180deg, #2b3547, #151b27);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+    0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* 触摸方向键：一整块十字，而不是四个散块 */
+.dpad-cross {
+  clip-path: polygon(
+    33.33% 0,
+    66.66% 0,
+    66.66% 33.33%,
+    100% 33.33%,
+    100% 66.66%,
+    66.66% 66.66%,
+    66.66% 100%,
+    33.33% 100%,
+    33.33% 66.66%,
+    0 66.66%,
+    0 33.33%,
+    33.33% 33.33%
+  );
+}
+
+/* 圆形动作键 */
+.arcade-dial {
+  border-radius: 9999px;
+  border: 0;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 80ms ease, filter 120ms ease;
+}
+.arcade-dial:active {
+  transform: scale(0.94);
+}
