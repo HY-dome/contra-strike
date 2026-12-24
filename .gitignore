@@ -60,3 +60,13 @@ pnpm-lock.yaml
 
 # Agent files
 .agent/
+
+# Android / Capacitor 构建产物与签名材料
+android/app/build/
+android/.gradle/
+android/build/
+android/local.properties
+android/keystore/
+android/keystore.properties
+*.apk
+*.aab

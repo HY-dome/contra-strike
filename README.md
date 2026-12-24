@@ -95,6 +95,39 @@ standalone 构建下有三处与平台不同的行为，改代码时注意：
 2. `@shared/static/**` 的资源 import 会被改写成根路径 `/images/xxx.jpg`，产物里没有该目录会 404 —— 静态图请放 `src/assets/` 走 Vite 常规管线；
 3. 样式由运行时注入 `<style>`，产物只有一个 js，没有独立 css 文件属正常现象。
 
+## 手机安装包（Android APK）
+
+游戏用 Capacitor 包成原生外壳，Web 产物内置在 APK 里，**完全离线可玩**，不需要联网。
+
+| 项 | 值 |
+|---|---|
+| 包名 | `io.indexyh.contrastrike` |
+| 版本 | 1.0（versionCode 1） |
+| 体积 | 约 4.0 MB |
+| 系统要求 | Android 5.1+（minSdk 22，targetSdk 34），WebView 需为较新版本 |
+| 屏幕 | 锁定横屏（`sensorLandscape`，左右两个方向随手机旋转自动切换），全屏无标题栏 |
+| 签名 | 自签名（`android/keystore/contrastrike.jks`，不入库） |
+
+重新打包：
+
+```bash
+# 1) 先构建 web 产物（基路径必须是 /）
+MIAODA_BUILD_TARGET=standalone CLIENT_BASE_PATH=/ NODE_ENV=production npx vite build --outDir dist
+# 2) 同步进安卓工程
+npx cap sync android
+# 3) 打包（需要 JDK 17 + Android SDK 34）
+cd android && ./gradlew assembleRelease
+# 产物：android/app/build/outputs/apk/release/app-release.apk
+```
+
+签名材料不在仓库里，换机器需重新生成（同一密钥才能升级覆盖安装，密钥丢了只能卸载重装）：
+
+```bash
+keytool -genkeypair -v -keystore android/keystore/contrastrike.jks -alias contrastrike \
+  -keyalg RSA -keysize 2048 -validity 10000 -storepass <你的密码> -keypass <你的密码> -dname "CN=IndexYH, O=HY-dome, C=CN"
+# 再在 android/keystore.properties 里写好 storeFile/storePassword/keyAlias/keyPassword
+```
+
 ## 目录
 
 ```

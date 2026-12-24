@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">魂斗罗 突击行动</string>
+    <string name="title_activity_main">魂斗罗 突击行动</string>
+    <string name="package_name">io.indexyh.contrastrike</string>
+    <string name="custom_url_scheme">io.indexyh.contrastrike</string>
+</resources>
