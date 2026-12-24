@@ -106,7 +106,7 @@ standalone 构建下有三处与平台不同的行为，改代码时注意：
 | 体积 | 约 4.0 MB |
 | 系统要求 | Android 5.1+（minSdk 22，targetSdk 34），WebView 需为较新版本 |
 | 屏幕 | 锁定横屏（`sensorLandscape`，左右两个方向随手机旋转自动切换），全屏无标题栏 |
-| 签名 | 自签名（`android/keystore/contrastrike.jks`，不入库） |
+| 签名 | 自签名，密钥与口令随仓库保存：`android/keystore/contrastrike.jks` + `android/keystore.properties`（仓库须保持 private；仅此仓库可见，不会进 `dist/` 公开） |
 | 已发布安装包 | [`release/contra-strike-v1.0.apk`](release/contra-strike-v1.0.apk)（随仓库提交；线上直下 https://contra-strike.onrender.com/release/contra-strike-v1.0.apk ） |
 
 重新打包：
@@ -124,7 +124,7 @@ cp android/app/build/outputs/apk/release/app-release.apk release/contra-strike-v
 cp release/contra-strike-v<版本>.apk dist/release/
 ```
 
-签名材料不在仓库里，换机器需重新生成（同一密钥才能升级覆盖安装，密钥丢了只能卸载重装）：
+签名材料**在仓库里**（`android/keystore/` + `android/keystore.properties`），换机器 clone 下来就能直接打同样的包；只有想换新密钥时才需要重新生成（换密钥后老版本无法覆盖升级，只能卸载重装）：
 
 ```bash
 keytool -genkeypair -v -keystore android/keystore/contrastrike.jks -alias contrastrike \
