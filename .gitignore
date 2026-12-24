@@ -69,6 +69,5 @@ android/local.properties
 android/keystore/
 android/keystore.properties
 # 只保留 release/ 目录下的发布包，其余 apk/aab 不入库
-*.apk
 *.aab
 !release/*.apk
