@@ -50,14 +50,18 @@ function Dial({ input, action, label, sub, size, tone }: DialProps) {
       }}
     >
       <span
-        className="font-pixel leading-none text-white"
-        style={{ fontSize: `calc(${size} * 0.2)`, textShadow: '0 2px 0 rgba(0,0,0,0.45)' }}
+        className="font-pixel leading-none"
+        style={{
+          fontSize: `calc(${size} * 0.2)`,
+          color: fire ? '#ffffff' : 'var(--arcade-amber)',
+          textShadow: fire ? '0 2px 0 rgba(0,0,0,0.45)' : '0 0 8px rgba(255,210,62,0.55)',
+        }}
       >
         {label}
       </span>
       {sub && (
         <span
-          className="mt-1 leading-none text-white/65"
+          className={`mt-1 leading-none ${fire ? 'text-white/65' : 'text-amber-100/60'}`}
           style={{ fontSize: `calc(${size} * 0.13)`, letterSpacing: '0.16em' }}
         >
           {sub}
@@ -172,8 +176,11 @@ export default function TouchControls({ input }: TouchControlsProps) {
         />
       </div>
 
-      {/* 右：只留射击圆钮，跳跃已交给左侧十字的上臂 */}
-      <div className="pointer-events-auto flex items-end">
+      {/* 右：跳跃圆钮 + 射击圆钮（跳跃略小并抬高半格，街机柜手感） */}
+      <div className="pointer-events-auto flex items-end" style={{ gap: u(1.2) }}>
+        <div style={{ marginBottom: u(0.45) }}>
+          <Dial input={input} action="jump" label="JUMP" sub="跳跃" size={u(3.5)} tone="jump" />
+        </div>
         <Dial input={input} action="shoot" label="FIRE" sub="射击" size={u(4.6)} tone="fire" />
       </div>
     </div>

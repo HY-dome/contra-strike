@@ -252,7 +252,7 @@ export default function MenuOverlay({
               {isTouch ? (
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[clamp(0.55rem,1.45vmin,0.75rem)] text-white/65">
                   <div>
-                    <span className="text-[var(--arcade-amber)]/80">左侧十字</span> 移动 / 蹲下 · 上键跳
+                    <span className="text-[var(--arcade-amber)]/80">左侧十字</span> 移动 · 蹲下 · 右侧 <span className="text-[var(--arcade-amber)]/80">JUMP</span> 跳 / FIRE 射击
                   </div>
                   <div>
                     <span className="text-[var(--arcade-red)]">FIRE</span> 射击
