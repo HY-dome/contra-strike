@@ -250,15 +250,15 @@ export default function MenuOverlay({
               style={{ boxShadow: 'inset 0 0 0 1px rgba(255,210,62,0.16)' }}
             >
               {isTouch ? (
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[clamp(0.55rem,1.45vmin,0.75rem)] text-white/65">
-                  <div>
-                    <span className="text-[var(--arcade-amber)]/80">左侧十字</span> 移动 · 蹲下 · 右侧 <span className="text-[var(--arcade-amber)]/80">JUMP</span> 跳 / FIRE 射击
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[clamp(0.55rem,1.45vmin,0.75rem)] text-white/65">
+                  <div className="flex items-center gap-1">
+                    <span className="text-[var(--arcade-amber)]/80">十字</span>移动 / 蹲下
                   </div>
-                  <div>
-                    <span className="text-[var(--arcade-red)]">FIRE</span> 射击
+                  <div className="flex items-center gap-1">
+                    <span className="text-[var(--arcade-amber)]">JUMP</span>跳跃
                   </div>
-                  <div>
-                    <span className="text-[var(--arcade-amber)]">JUMP</span> 跳跃
+                  <div className="flex items-center gap-1">
+                    <span className="text-[var(--arcade-red)]">FIRE</span>射击
                   </div>
                   <div>向右推进，击败关底 BOSS</div>
                 </div>
