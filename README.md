@@ -2,7 +2,7 @@
 
 横版闯关射击小游戏，纯 Canvas 2D 手写引擎，无游戏框架依赖。
 
-- 在线试玩：https://hy-dome.github.io/contra-strike/ （GitHub Pages，主）
+- 在线试玩：https://indexyh.is-a.dev/contra-strike/ （GitHub Pages，主）
 - 备用地址：https://contra-strike.onrender.com （Render，额度受限时会滞后）
 - 技术栈：React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · shadcn/ui（引擎本体为原生 Canvas 2D）
 
@@ -92,9 +92,10 @@ GitHub Pages（主地址，仓库公开后启用）：
 
 | 项 | 值 |
 |---|---|
-| 地址 | https://hy-dome.github.io/contra-strike/ |
+| 地址 | https://indexyh.is-a.dev/contra-strike/ |
 | 方式 | `.github/workflows/pages.yml`，push 到 `main` 后由 Actions 构建并部署 |
 | 基路径 | `/contra-strike/`（Pages 项目页在子路径下，构建必须用这个 base） |
+| 为什么是这个域名 | 个人站仓库 `HY-dome.github.io` 设了账号级自定义域名 `indexyh.is-a.dev`，GitHub 会把本账号**所有项目页**都套到这个域名，`hy-dome.github.io/contra-strike/` 只会 301 跳过来；项目仓库层面无法单独解绑 |
 
 两套产物互不影响：仓库里提交的 `dist/` 是**根路径**版本（给 Render 直用），Pages 由工作流现场按子路径重新构建，不需要维护第二份产物。个人域名 `indexyh.is-a.dev` 与本游戏无关。
 
