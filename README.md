@@ -2,7 +2,8 @@
 
 横版闯关射击小游戏，纯 Canvas 2D 手写引擎，无游戏框架依赖。
 
-- 在线试玩：https://contra-strike.onrender.com
+- 在线试玩：https://hy-dome.github.io/contra-strike/ （GitHub Pages，主）
+- 备用地址：https://contra-strike.onrender.com （Render，额度受限时会滞后）
 - 技术栈：React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · shadcn/ui（引擎本体为原生 Canvas 2D）
 
 ## 玩法
@@ -36,7 +37,7 @@ Boss 按剩余血量分三个阶段：>60% 常规射击；>30% 周期召唤 runn
 - 形状：所有面板、按钮、HUD 铭牌统一 8–10px 斜切角（`clip-path`），不用圆角，配 1.5px 琥珀内描边 + 内发光。
 - 标题页：主视觉满幅 + 上/中/下三段压暗 + 扫描线与暗角，标题走多层硬阴影 + 红色辉光，下面依次是开始按钮、`PRESS ANY KEY / TAP TO START` 闪烁条、关卡难度清单、操作说明、HI-SCORE 铭牌。
 - 对局 HUD：左上 1P 铭牌（像素心生命 + 液晶分数 + 发光推进条），右上 HI + 关卡指示（呼吸灯点）+ 四个切角图标按钮；BOSS 血条带「— BOSS —」分隔线与辉光。
-- 触控：方向键做成**一整块十字**（单个 `clip-path`，四臂热区），**上臂即跳跃键**（▲ + `JUMP` 琥珀标签，按下高亮）；右侧只留 FIRE 街机圆钮（径向高光 + 外圈落地阴影 + 按下缩放）。左手拇指跳、右手拇指射，互不抢位。
+- 触控：方向键做成**一整块十字**（单个 `clip-path`，四臂热区），上臂也可跳（▲ + `JUMP` 标签）；右侧是 **JUMP + FIRE 两个街机圆钮**（JUMP 琥珀色、略小并抬高半格，FIRE 红色大钮），左手移动、右手跳与射。
 - 结算/暂停：斜纹标题条 + 斜切面板 + 切角数据格，评级字母用像素字体发光。
 
 ## 设备适配
@@ -85,9 +86,17 @@ Render 服务配置（`contra-strike` static site）：
 | 仓库 / 分支 | `HY-dome/contra-strike` / `main` |
 | 构建命令 | `echo prebuilt`（跳过构建，直接用仓库里的 dist） |
 | 发布目录 | `dist` |
-| 线上地址 | https://contra-strike.onrender.com |
+| 线上地址 | https://contra-strike.onrender.com （备用；免费流水线额度用尽时无法部署） |
 
-GitHub Pages 不使用：个人域名 `indexyh.is-a.dev` 与本游戏无关。
+GitHub Pages（主地址，仓库公开后启用）：
+
+| 项 | 值 |
+|---|---|
+| 地址 | https://hy-dome.github.io/contra-strike/ |
+| 方式 | `.github/workflows/pages.yml`，push 到 `main` 后由 Actions 构建并部署 |
+| 基路径 | `/contra-strike/`（Pages 项目页在子路径下，构建必须用这个 base） |
+
+两套产物互不影响：仓库里提交的 `dist/` 是**根路径**版本（给 Render 直用），Pages 由工作流现场按子路径重新构建，不需要维护第二份产物。个人域名 `indexyh.is-a.dev` 与本游戏无关。
 
 standalone 构建下有三处与平台不同的行为，改代码时注意：
 
@@ -106,7 +115,7 @@ standalone 构建下有三处与平台不同的行为，改代码时注意：
 | 体积 | 约 4.0 MB |
 | 系统要求 | Android 5.1+（minSdk 22，targetSdk 34），WebView 需为较新版本 |
 | 屏幕 | 锁定横屏（`sensorLandscape`，左右两个方向随手机旋转自动切换），全屏无标题栏 |
-| 签名 | 自签名，密钥与口令随仓库保存：`android/keystore/contrastrike.jks` + `android/keystore.properties`（仓库须保持 private；仅此仓库可见，不会进 `dist/` 公开） |
+| 签名 | 自签名；密钥与口令存放在**私有仓库** `HY-dome/contra-strike-keys`（本仓库已公开，签名私钥已从全部历史移除，也不进 `dist/`） |
 | 已发布安装包 | [`release/contra-strike-v1.0.apk`](release/contra-strike-v1.0.apk)（随仓库提交；线上直下 https://contra-strike.onrender.com/release/contra-strike-v1.0.apk ） |
 
 重新打包：
@@ -124,7 +133,7 @@ cp android/app/build/outputs/apk/release/app-release.apk release/contra-strike-v
 cp release/contra-strike-v<版本>.apk dist/release/
 ```
 
-签名材料**在仓库里**（`android/keystore/` + `android/keystore.properties`），换机器 clone 下来就能直接打同样的包；只有想换新密钥时才需要重新生成（换密钥后老版本无法覆盖升级，只能卸载重装）：
+签名材料**在私有仓库** `HY-dome/contra-strike-keys`（`android/keystore/contrastrike.jks` + `android/keystore.properties`）。换机器时先把它复制回本仓库的 `android/keystore/` 与 `android/keystore.properties`（`.gitignore` 已忽略这两个路径，不会被提交），即可打出同签名的新包；只有想换新密钥时才需要重新生成（换密钥后老版本无法覆盖升级，只能卸载重装）：
 
 ```bash
 keytool -genkeypair -v -keystore android/keystore/contrastrike.jks -alias contrastrike \

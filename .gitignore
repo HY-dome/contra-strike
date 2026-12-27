@@ -69,3 +69,7 @@ android/local.properties
 # 只保留 release/ 目录下的发布包，其余 apk/aab 不入库
 *.aab
 !release/*.apk
+
+# 签名材料不进公开仓库（jks 与口令存在私有仓库 HY-dome/contra-strike-keys）
+android/keystore/
+android/keystore.properties

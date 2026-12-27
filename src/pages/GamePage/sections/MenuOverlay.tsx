@@ -161,7 +161,7 @@ export default function MenuOverlay({
           <div className="flex items-center justify-between px-4 py-2.5 [@media(max-height:430px)]:py-1.5">
             <div className="flex items-center gap-2">
               <img
-                src="/logo-96.png"
+                src={`${import.meta.env.BASE_URL}logo-96.png`}
                 alt="CONTRA STRIKE"
                 className="shrink-0 rounded-[3px] ring-1 ring-amber-300/40"
                 style={{
